@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate Spell on Save",
+      "trigger": "PostFileSave",
+      "description": "Validates saved spell files with the shared spell parser and reports field-specific errors.",
+      "matcher": ".*\\.spell\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "Run `npm run validate:spell -- --file \"<saved file path>\"` from the workspace root for this saved .spell.md file. This command must use the shared parseSpell implementation, not a separate or hand-written schema check. Report either the spell name and that validation passed, or the parser's friendly, specific error including the failing field. Do not edit the spell file. If the command is missing or cannot run, say validation could not be completed and why."
+      }
+    }
+  ]
+}

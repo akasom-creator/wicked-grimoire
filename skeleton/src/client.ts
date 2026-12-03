@@ -1,0 +1,5 @@
+export { parseSpell } from './parser/parseSpell'
+export type { Spell, SpellError } from './parser/types'
+export type { Message } from './providers/types'
+export type { AssistantToolConfig, AssistantWorkspaceProps } from './ui/AssistantWorkspace'
+export { AssistantWorkspace } from './ui/AssistantWorkspace'

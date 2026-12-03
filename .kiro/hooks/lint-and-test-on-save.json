@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint and Test on Source Save",
+      "trigger": "PostFileSave",
+      "description": "Runs lint and tests after source saves, fixes failures, and reruns the checks.",
+      "matcher": "\\.(ts|tsx|js|jsx|cjs|mjs)$",
+      "action": {
+        "type": "agent",
+        "prompt": "After this source file is saved, inspect the workspace root package.json and run its lint and test scripts from the workspace root. If either script is missing, skip only that check and explicitly warn which script was not found. If either check fails, inspect the output, make the smallest relevant fix without reverting unrelated edits, then rerun each failing check until it passes or a genuine blocker remains. Report every command run and its outcome; never claim both checks passed if a check was skipped or failed."
+      }
+    }
+  ]
+}

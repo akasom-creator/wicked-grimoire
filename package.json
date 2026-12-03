@@ -1,0 +1,28 @@
+{
+  "name": "wicked-grimoire",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "skeleton",
+    "apps/shop-helper",
+    "apps/study-helper"
+  ],
+  "scripts": {
+    "dev:shop": "npm run dev --workspace=apps/shop-helper",
+    "dev:study": "npm run dev --workspace=apps/study-helper",
+    "build": "npm run build --workspaces",
+    "pretest": "npm run build --workspace=skeleton",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "prevalidate:spell": "npm run build --workspace=skeleton",
+    "validate:spell": "node scripts/validate-spell.cjs"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@fontsource/unifrakturcook": "^5.3.0"
+  }
+}
